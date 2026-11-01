@@ -1,0 +1,95 @@
+==============================================================================
+FOLLOWING C-PrimeFramework_ReproductionReference-V_2, R1 -> R4.  Nothing imported.
+==============================================================================
+
+R1 — the carrier, verified against the doc's own verification list
+    [OK ] |carrier|: got 120  want 120
+    [OK ] distinct norms: got 1  want 1
+    [OK ] that norm: got 1  want 1
+    [OK ] closed under quaternion multiplication (exhaustive 120x120)
+    [OK ] the antipode map q -> -q is FREE (no fixed point)
+    overlap Re(v-bar w) distinct values over the carrier: 9
+    [OK ] nine shells, as the doc states: got 9  want 9
+    [OK ] the nine are exactly {+-1, +-phi/2, +-1/2, +-1/(2phi), 0}
+    [OK ] class count: got 9  want 9
+    class sizes [1, 1, 12, 12, 12, 12, 20, 20, 30]   doc says [1,1,12,12,12,12,20,20,30]
+    element orders [1, 2, 3, 4, 5, 5, 6, 10, 10]   doc says 1;2;3;4;5,10(x2);6 across the nine
+
+R2-R4 — registration = left multiplication; is the Euclidean form FORCED or CHOSEN?
+    [OK ] every L(g) is ORTHOGONAL with det +1  =>  L(g) in SO(4)
+    [OK ] L is a HOMOMORPHISM   L(gh) = L(g)L(h)
+    [OK ] R is an ANTI-homomorphism  R(gh) = R(h)R(g)
+    [FIRED] control: R is NOT also a plain homomorphism (so the L/R asymmetry is real, and it is what forces chirality downstream)
+
+  ⚑⚑ R4 — THE UNIQUENESS. Solve L(g)^T M L(g) = M for ALL g, over symmetric M.
+     If that solution space is 1-dimensional, the Euclidean form is FORCED, not chosen,
+     and so is its square. This is the step the Born claim actually rests on.
+    solution families returned: 1
+    free parameters remaining: 1  ['m9']
+    [OK ] the invariant-form space is ONE-dimensional: got 1  want 1
+    and with the scale set to 1 the form is:
+⎡1  0  0  0⎤
+⎢          ⎥
+⎢0  1  0  0⎥
+⎢          ⎥
+⎢0  0  1  0⎥
+⎢          ⎥
+⎣0  0  0  1⎦
+    [OK ] it is the IDENTITY, i.e. exactly Re(a-bar b): got 0  want 0
+    ⇒ UP TO SCALE THERE IS EXACTLY ONE LEFT-INVARIANT FORM AND IT IS Re(a-bar b).
+      Nothing was chosen. A scale is not a choice of physics; it is a unit.
+    [FIRED] control: the form diag(1,1,1,2) is NOT invariant, so the invariance test can fail
+
+==============================================================================
+THE SQUARED OVERLAP  |<p,q>|^2  — the four values, and NO 1/3
+==============================================================================
+    distinct values of |<p,q>|^2 over the carrier: 5
+      ['1', 'sqrt(5)/8 + 3/8', '1/4', '3/8 - sqrt(5)/8', '0']
+    [OK ] the NINE shells collapse to FIVE squares: got 5  want 5
+    [OK ] excluding the trivial 1, EXACTLY FOUR: 0, 1/4, phi^2/4, 1/(4 phi^2)  <- the 2026-06-27 document's four
+    [OK ] and NO 1/3 overlap appears (the doc's own discriminator; 1/3 lives in the A4/S4 sector on C^2)
+
+  ⚑ WHY THE COLLAPSE IS 9 -> 5: squaring identifies each shell with its antipodal
+    partner (+-Re). So |<p,q>|^2 IS BLIND TO THE FOLD C^15 = -1 BY CONSTRUCTION — the
+    same adjoint-blindness measured in TICKPHASE_HAILO_v1 section 6. The native measure
+    cannot see the spinor sign. That is a structural fact about the measure, not a gap.
+
+  THE log-phi PROGRESSION (the 06-27 document's claim, checked):
+    [OK ] consecutive ratios of the three nonzero overlaps are equal: got 0  want 0
+    [OK ] and that common ratio is phi^2: got sqrt(5)/2 + 3/2  want (1/2 + sqrt(5)/2)**2
+    ⇒ -log of the three is arithmetic with step 2*log(phi) = 0.962423650119  [FLOAT-FLAGGED: log]
+    'a pure geometric progression in log phi' — reproduced. The ladder is golden because
+    the overlaps are, and the overlaps are because the carrier is.
+
+==============================================================================
+THE INPUT LEDGER — everything that went in. THIS is the non-injection argument.
+==============================================================================
+
+    1. The 120 unit quaternions of 2I, by the golden-field construction
+       (8 Lipschitz + 16 Hurwitz half-units + 96 even permutations of (0,+-1,+-1/phi,+-phi)/2).
+    2. Quaternion multiplication and conjugation.
+    3. One demand: that the form be invariant under the registration action,
+       and registration is LEFT multiplication (R3).
+
+    NOT USED, ANYWHERE ABOVE:
+      - no Hilbert space, no state vector, no ray, no projector, no density matrix
+      - no measurement postulate, no probability axiom, no Gleason, no Kolmogorov
+      - no E = mc^2, no stress-energy, no measured mass, no fitted constant
+      - no appeal to any experimental number whatsoever
+
+    AND YET |<p,q>|^2 IS FORCED (the invariant-form space is 1-dimensional) AND TAKES EXACTLY
+    FOUR VALUES ON THE CARRIER, IN GEOMETRIC PROGRESSION IN log phi.
+
+    => THE QUADRATIC MEASURE IS NOT AN IMPORT. It is what the carrier has instead of one.
+
+  ⛔ AND THE HALF THIS DOES *NOT* SHOW, stated plainly so nobody overreads it:
+     That this measure is PHYSICAL PROBABILITY is NOT derived here and is not derivable
+     from the three inputs above — it is an identification with the world. Maths-5
+     container 55 grades it 'the held hinge, named not crossed' and that grading is
+     CORRECT. Claim the square; declare the identification. See
+     PROVENANCE/NON-INJECTION-born-rule.md for the sentence to use.
+
+==============================================================================
+RESULT: every step of R1-R4 reproduced, the form proven unique, the four overlaps
+        recovered, and both negative controls fired.
+==============================================================================
