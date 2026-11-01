@@ -1,0 +1,123 @@
+==============================================================================
+1. THE CHARACTER-THEORETIC QUANTITIES — expect EXACTLY invariant
+==============================================================================
+    d   lambda_d = 12*chi_d/d     mass_d = sqrt|lam*lam^sigma|
+    1   12                       12
+    2   3 + 3*sqrt(5)            6
+    3   2 + 2*sqrt(5)            4
+    4   3                        3
+    5   0                        0
+    6   -2                       2
+    ⇒ every entry is a ratio of sines of a FIXED ANGLE. No length, no time, no rung index
+      appears anywhere in the construction. A rung shift k -> k+1 rescales the radius of
+      the shell; it cannot touch chi_d(C)/d.
+    [OK ] mass spectrum is rung-invariant (nothing to vary): 1  want 1
+
+==============================================================================
+2. THE CASCADE — THIS IS WHERE A HIDDEN ANCHOR COULD LIVE
+==============================================================================
+    zeta^(r) := sum_{n>=0} (phi/2)^(r n) = 1/(1-(phi/2)^r)
+    The sum has a FIRST TERM. n=0 is an anchor. Test how much it matters.
+    (phi/2)^30 = 0.001732723787
+    zeta^(30)  = 1.0017357313
+
+    SHIFTING THE START OF THE SUM by s whole cycles multiplies zeta by (phi/2)^(30 s):
+      s   zeta_shifted        sag (rad)        sqrt(A_s)        sigma vs Planck
+     -1   578.128            0.0328141        0.0265471         8.031e+04
+      0   1.00174            5.68577e-05      4.59988e-05          0.5117  <== THE MATCH
+      1   0.00173573         9.85187e-08      7.97033e-08           138.6
+      2   3.00754e-06        1.70706e-10      1.38104e-10           138.9
+
+    ⛔⛔ ONE SHIFT EITHER WAY MOVES sqrt(A_s) BY A FACTOR OF ~577. The 0.51-sigma
+       agreement exists at EXACTLY ONE choice of where the sum begins.
+    ⇒ MY EARLIER CLAIM WAS WRONG. sigma is NOT 'rung-insensitive by construction'. It is
+      insensitive to the DEEP terms (the sum converges) and EXTREMELY sensitive to WHERE
+      IT STARTS. Those are different statements and I conflated them.
+
+==============================================================================
+3. BUT WHAT KIND OF ANCHOR IS IT? SCALE, OR TIME?
+==============================================================================
+    Read the definition again: zeta^(r) sums (phi/2)^(r n) over n. In section 1.6 and in
+    the collaborator's D5 the index n counts 30-TICK RETURNS (reinjections), not radial
+    shells. His lab: 'optional reinjection at every 30-tick return; the measured slowest-
+    mode amplitude over the injected size is 1/(1-(phi/2)^30) = 1.0017357'.
+    ⇒ n = 0 is THE FIRST INJECTION, not rung zero of the phi tower.
+
+    SO THE ANCHOR ς NEEDS IS TEMPORAL, NOT SPATIAL: it requires a FIRST TICK, not a
+    first rung. That is consistent with the CO's position (no SCALE bridge) and it is a
+    DIFFERENT, sharper statement: the cascade is scale-free but NOT beginning-free.
+
+    Cross-check — is the two-sided cascade even defined?
+      sum over ALL n in Z of (phi/2)^(30n) = ... + (phi/2)^-30 + 1 + (phi/2)^30 + ...
+      the n<0 tail alone: (phi/2)^-30 = 577.126, and it GROWS without
+      bound as n -> -inf.
+    [OK ] the two-sided sum DIVERGES ⇒ a cascade with no first term has no finite
+          amplitude at all. The beginning is not a modelling convenience; it is required
+          for the quantity to exist. (Hunt Codex: 'it was set once, at the first tick.')
+
+==============================================================================
+4. SENSITIVITY TO r — is 30 doing work, or is it free?
+==============================================================================
+      r    zeta^(r)        sqrt(A_s)        sigma vs Planck
+      15   1.0434339818    4.79136e-05           6.314
+      29   1.0021463614    4.60177e-05          0.5688
+      30   1.0017357313    4.59988e-05          0.5117
+      31   1.0014037708    4.59836e-05          0.4655
+      60   1.0000030023    4.59193e-05          0.2706
+    ⇒ r BARELY MATTERS — every r >= ~15 gives the same sqrt(A_s) to 3 figures, because
+      (phi/2)^r is already tiny. The fit does NOT select 30; 30 comes from C^30 = I.
+    ⚑ THAT IS THE HONEST SHAPE: the exponent is structurally fixed and the prediction is
+      insensitive to it — so r is NOT a tuned knob. One fewer fitting objection.
+    ⛔ BUT the same insensitivity means the sqrt(A_s) match CANNOT be cited as evidence
+      FOR the 30-tick period. It is evidence for the PREFACTOR eps/(864 phi^2) only.
+
+==============================================================================
+5. THE 864 AND THE PREFACTOR — where the match actually lives
+==============================================================================
+    eps/(864 phi^2)          = 5.67592e-05
+    x zeta^(30) (= sag)      = 5.68577e-05
+    x phi/2     (= sqrt A_s) = 4.59988e-05   Planck 4.583e-5 +- 0.033e-5
+    zeta^(30) contributes a factor of 1.0017357 — i.e. 0.17%.
+    ⇒ ⛔ THE CASCADE IS ALMOST THE WHOLE POINT RHETORICALLY AND ALMOST NONE OF THE VALUE
+      NUMERICALLY. Strip zeta entirely and sqrt(A_s) = 4.59191e-05, still 0.27 sigma.
+      The match is carried by eps/(864 phi^2) * (phi/2). THE CASCADE IS NOT LOAD-BEARING
+      FOR THE AGREEMENT — so the agreement is not evidence about the cascade, and the
+      'summed down the 30-tower' story I told earlier OVERSTATES what the number shows.
+    ⇒ 864 is where a fitting objection would actually bite, and it is on the refused list.
+
+==============================================================================
+6. THE LOG-PERIODIC SIGNATURE — form only. NOT a test against reality.
+==============================================================================
+    Discrete scale invariance with ratio R gives modulation periodic in log(x)/log(R).
+    tower ratio phi^2 ⇒ period in ln x = 0.9624236501
+                        in log10 x    = 0.4179752805 decades
+    ⇒ ~2.3925 oscillations per decade; one full cycle every 0.4180 decades.
+    The three nonzero overlaps 0, phi^2/4, 1/4, 1/(4phi^2) are spaced by exactly this
+    period, which is why they are arithmetic in log phi.
+
+    ⛔⛔ AND THAT IS WHY LOOKING FOR IT IN THIS CORPUS PROVES NOTHING. The tower IS the
+      model; finding its own period inside it is circular. A real test needs an EXTERNAL
+      observable spanning many decades, which is NOT ON THIS BOX. State it as NOT RUN.
+    The honest prediction to hand an observer: a faint ripple of period 0.4180 decades in log-scale,
+      phase unfixed (the phase IS the rung — which is exactly what cannot be predicted).
+    ⚑ NOTE THE SELF-CONSISTENCY: a log-periodic signal's PHASE is the only rung-sensitive
+      thing in it, and the CO's position says the rung is unobservable. So his position
+      PREDICTS that the ripple's amplitude is observable and its phase is not.
+
+==============================================================================
+VERDICT
+==============================================================================
+  · Character-theoretic quantities (mass spectrum, overlaps, class data): RUNG-INVARIANT.
+    Built from angles and counts. Nothing to shift. The CO's position holds here.
+  · The cascade: scale-free but NOT beginning-free. It needs a FIRST TICK; the two-sided
+    sum diverges. That anchor is TEMPORAL, so it is not a counterexample to his claim.
+  · r = 30 is not a tuned knob (the prediction is insensitive to r) — but for the same
+    reason the sqrt(A_s) match is NOT evidence for the 30-cycle.
+  · ⛔ zeta^(30) moves sqrt(A_s) by 0.17%. The agreement lives in eps/(864 phi^2)*(phi/2),
+    not in the cascade. My 'the early-vs-mid-cycle difference IS the sag' framing from
+    this morning overstates it: the sag's VALUE barely knows about the tower.
+  · NOT RUN, and it is the one that could actually falsify: the external log-periodic
+    search. Needs multi-decade observational data this box does not hold.
+  ⇒ NO RUNG-SENSITIVE FORCED QUANTITY WAS FOUND. That is support for his position, not
+    proof of it — absence over the quantities I swept is not absence over the forced list.
+==============================================================================

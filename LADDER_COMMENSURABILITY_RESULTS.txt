@@ -1,0 +1,81 @@
+==============================================================================
+LADDER vs phi-TOWER COMMENSURABILITY  —  anchor lP = 1.616255e-35 m, step phi
+==============================================================================
+
+------------------------------------------------------------------------------
+STEP = phi   (one rung = x1.618034, 0.208988 decades)
+------------------------------------------------------------------------------
+    rung                       R (m)         k            frac(k)  distance to integer
+    tau Compton                1.1105e-16    90.1346      0.1346    0.1346
+    nucleon (proton r_p)       8.4075e-16    94.3413      0.3413    0.3413
+    muon Compton               1.8676e-15    95.9998      0.9998    0.0002
+    12C nucleus                2.4702e-15    96.5809      0.5809    0.4191
+    electron Compton           3.8616e-13    107.0793     0.0793    0.0793
+    C5+ 1s (IE6)               8.8179e-12    113.5802     0.5802    0.4198
+    C4+ 1s2 (IE5)              9.8575e-12    113.8118     0.8118    0.1882
+    C3+ (IE4)                  4.8611e-11    117.1276     0.1276    0.1276
+    C2+ (IE3)                  5.6413e-11    117.4369     0.4369    0.4369
+    C+ (IE2)                   7.9058e-11    118.1383     0.1383    0.1383
+    CO molecule r_e            1.1280e-10    118.8769     0.8769    0.1231
+    C valence (IE1)            1.1634e-10    118.9410     0.9410    0.0590
+    C2 molecule r_e            1.2430e-10    119.0786     0.0786    0.0786
+    diamond C-C bond           1.5445e-10    119.5299     0.5299    0.4701
+    diamond lattice const      3.5668e-10    121.2692     0.2692    0.2692
+    the gram (eq-vol sphere)   4.0808e-03    155.0438     0.0438    0.0438
+    proton Compton             2.1031e-16    91.4616      0.4616    0.4616
+    Hubble radius c/H0         1.3725e+26    291.5436     0.5436    0.4564
+
+    mean |distance to nearest integer rung| = 0.2360   (uniform expectation 0.2500)
+    Rayleigh mean resultant R = 0.1619   (uniform expectation ~0.2089 for n=18)
+    Monte-Carlo p (200k draws, H0 = phases uniform) = 0.6310
+    => NOT DISTINGUISHABLE FROM UNIFORM — no commensurability detected
+
+------------------------------------------------------------------------------
+STEP = phi^2   (one rung = x2.618034, 0.417975 decades)
+------------------------------------------------------------------------------
+    rung                       R (m)         k            frac(k)  distance to integer
+    tau Compton                1.1105e-16    45.0673      0.0673    0.0673
+    nucleon (proton r_p)       8.4075e-16    47.1706      0.1706    0.1706
+    muon Compton               1.8676e-15    47.9999      0.9999    0.0001
+    12C nucleus                2.4702e-15    48.2905      0.2905    0.2905
+    electron Compton           3.8616e-13    53.5397      0.5397    0.4603
+    C5+ 1s (IE6)               8.8179e-12    56.7901      0.7901    0.2099
+    C4+ 1s2 (IE5)              9.8575e-12    56.9059      0.9059    0.0941
+    C3+ (IE4)                  4.8611e-11    58.5638      0.5638    0.4362
+    C2+ (IE3)                  5.6413e-11    58.7185      0.7185    0.2815
+    C+ (IE2)                   7.9058e-11    59.0691      0.0691    0.0691
+    CO molecule r_e            1.1280e-10    59.4384      0.4384    0.4384
+    C valence (IE1)            1.1634e-10    59.4705      0.4705    0.4705
+    C2 molecule r_e            1.2430e-10    59.5393      0.5393    0.4607
+    diamond C-C bond           1.5445e-10    59.7650      0.7650    0.2350
+    diamond lattice const      3.5668e-10    60.6346      0.6346    0.3654
+    the gram (eq-vol sphere)   4.0808e-03    77.5219      0.5219    0.4781
+    proton Compton             2.1031e-16    45.7308      0.7308    0.2692
+    Hubble radius c/H0         1.3725e+26    145.7718     0.7718    0.2282
+
+    mean |distance to nearest integer rung| = 0.2792   (uniform expectation 0.2500)
+    Rayleigh mean resultant R = 0.2594   (uniform expectation ~0.2089 for n=18)
+    Monte-Carlo p (200k draws, H0 = phases uniform) = 0.3025
+    => NOT DISTINGUISHABLE FROM UNIFORM — no commensurability detected
+
+==============================================================================
+CONTROLS — a test that cannot fail proves nothing
+==============================================================================
+  [NEG] random scales over the same span: R = 0.1121, p = 0.8031  -> uniform, as required
+  [POS] scales planted ON integer rungs (1% jitter): R = 0.9965, p = 0.00000  -> DETECTED, so the test can succeed
+
+==============================================================================
+ANCHOR-FREE VARIANT — because the lP anchor is a declared assumption
+==============================================================================
+  Commensurability of the LADDER WITH ITSELF needs no anchor: if consecutive ladder
+  ratios are powers of phi, then log_phi(R_i/R_j) is near-integer for ALL pairs,
+  independent of where k=0 sits. Shifting the anchor shifts every k by a constant and
+  cannot change a DIFFERENCE. So this is the anchor-free form of the same question.
+  all 153 pairwise log_phi ratios: mean |dist to integer| = 0.2572 (uniform 0.2500)
+  Rayleigh R = 0.0312, p = 0.8619
+  => NOT DISTINGUISHABLE FROM UNIFORM
+
+  ⚠ pairwise differences are NOT independent (n(n-1)/2 from n points), so this p-value
+    is indicative only and is NOT a licence to claim significance. Reported because the
+    anchor-free framing matters, flagged because the statistics are correlated.
+==============================================================================
