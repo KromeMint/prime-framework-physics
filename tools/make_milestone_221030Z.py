@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""Generate the 21-22 OCT 26 verification-watch milestone as .docx on the Desktop."""
+"""Generate the 21-22 OCT 26 verification-watch milestone as .docx.
+
+⛑ 151900Z NOV 26: OUT was an absolute path under one Desktop, so this wrote nowhere
+  useful on any other machine. It defaults to the Desktop when there is one and to the
+  current directory otherwise; MILESTONE_OUT overrides it outright.
+"""
+import os
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
-OUT = "/home/huckleberry/Desktop/Icosian_Verification_Watch_Milestone_221030Z.docx"
+_NAME = "Icosian_Verification_Watch_Milestone_221030Z.docx"
+_DESKTOP = os.path.join(os.path.expanduser("~"), "Desktop")
+OUT = os.environ.get("MILESTONE_OUT") or os.path.join(
+    _DESKTOP if os.path.isdir(_DESKTOP) else os.getcwd(), _NAME)
 d = Document()
 
 for s in d.sections:

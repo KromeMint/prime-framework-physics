@@ -40,11 +40,17 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 PHI = (1 + 5 ** 0.5) / 2
 
-# locate a carrier file
-CANDIDATES = [
-    os.path.join(HERE, "machine_init.hex"),
-    "/home/huckleberry/Desktop/coresident_sim/machine_init.hex",
-    "/home/huckleberry/Desktop/coresident_audit/machine_init.hex",
+# locate a carrier file.
+# ⛑ 151900Z NOV 26: the last two entries were absolute paths under one Desktop, so on any
+#   other machine this script found nothing and the fallbacks were dead weight. They are
+#   OUTSIDE the repo by nature (scratch sim/audit dirs), so they are env-driven now:
+#   set CORESIDENT_DIR, or drop machine_init.hex next to this file.
+CANDIDATES = [os.path.join(HERE, "machine_init.hex")]
+if os.environ.get("CORESIDENT_DIR"):
+    CANDIDATES.append(os.path.join(os.environ["CORESIDENT_DIR"], "machine_init.hex"))
+CANDIDATES += [
+    os.path.join(os.path.expanduser("~"), "Desktop", d, "machine_init.hex")
+    for d in ("coresident_sim", "coresident_audit")
 ]
 
 
